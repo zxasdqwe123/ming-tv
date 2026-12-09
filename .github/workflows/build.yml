@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -17,19 +17,27 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # Gradle 依赖与构建缓存：第二次起省掉下载和重复编译
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
       - name: Install Android SDK packages
         run: |
           SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
-          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          yes | "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" || true
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+            yes | "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" || true
+          fi
 
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      - name: Build debug APK
+      - name: Build debug APK (arm64 only)
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:assembleDebug --no-daemon --build-cache \
+            -Pandroid.injected.build.abi=arm64-v8a
 
       - name: Upload APK
         if: always()
@@ -38,3 +46,4 @@ jobs:
           name: ming-tv-apk
           path: app/build/outputs/apk/**/*.apk
           if-no-files-found: warn
+          retention-days: 7
