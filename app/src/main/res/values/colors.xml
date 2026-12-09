@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 深色影院风：暖琥珀主色 + 蓝黑底，长时间观看不刺眼 -->
-    <color name="sm_bg">#0B0F17</color>
-    <color name="sm_bg_gradient_end">#141B29</color>
-    <color name="sm_surface">#161D2B</color>
-    <color name="sm_surface_light">#212A3C</color>
-    <color name="sm_primary">#FFB547</color>
-    <color name="sm_primary_dark">#E08A16</color>
+    <!-- 对齐影视仓：深海军蓝底 + 金色强调 -->
+    <color name="sm_bg">#0D1F3C</color>
+    <color name="sm_bg_gradient_end">#0A1830</color>
+    <color name="sm_surface">#16294A</color>
+    <color name="sm_surface_light">#1E355C</color>
+    <color name="sm_primary">#E8B96A</color>
+    <color name="sm_primary_dark">#C99A4B</color>
     <color name="sm_violet">#7C6CFF</color>
-    <color name="sm_gold">#FFC857</color>
-    <color name="sm_text">#F2F5FA</color>
-    <color name="sm_text_dim">#8C97AC</color>
-    <color name="sm_focus_stroke">#FFB547</color>
-    <color name="sm_focus_glow">#55FFB547</color>
+    <color name="sm_gold">#E8B96A</color>
+    <color name="sm_text">#FFFFFF</color>
+    <color name="sm_text_dim">#8FA3C0</color>
+    <color name="sm_focus_stroke">#E8B96A</color>
+    <color name="sm_focus_glow">#55E8B96A</color>
     <!-- 详情页小窗红框焦点 -->
     <color name="sm_focus_red">#FF5252</color>
-    <color name="sm_episode_bg">#1E2636</color>
-    <color name="sm_live_divider">#222C3E</color>
+    <color name="sm_episode_bg">#1E355C</color>
+    <color name="sm_live_divider">#22375C</color>
+    <!-- 影视仓同款：青色 tab 指示 / 黄色站点胶囊 -->
+    <color name="sm_cyan">#4DD0E1</color>
+    <color name="sm_badge_bg">#F2C94C</color>
+    <color name="sm_badge_text">#2A1F00</color>
 </resources>
