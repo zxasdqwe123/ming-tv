@@ -2,24 +2,45 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_margin="6dp"
     android:orientation="vertical"
     android:focusable="true"
     android:clickable="true"
     android:background="@drawable/bg_card">
 
-    <!-- 高度由 ivPoster 决定(sm_poster_h 为默认值, 运行时按档位/可用高度覆写),
-         wrap_content 避免父容器写死高度与代码计算结果不一致导致海报被裁切 -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- centerCrop：海报铺满画框，不留上下黑边 -->
         <ImageView
             android:id="@+id/ivPoster"
             android:layout_width="match_parent"
             android:layout_height="@dimen/sm_poster_h"
-            android:scaleType="fitCenter"
+            android:scaleType="centerCrop"
             android:background="@color/sm_surface_light" />
+
+        <!-- 底部渐变：片名压图时保证可读 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_poster_scrim" />
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:paddingBottom="7dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:lineSpacingExtra="1dp"
+            android:textSize="@dimen/sm_text_body"
+            android:textColor="@color/sm_text"
+            android:textStyle="bold" />
 
         <!-- 左上角标签(如"豆瓣热播") -->
         <TextView
@@ -39,12 +60,12 @@
             android:textColor="@color/sm_text"
             android:visibility="gone" />
 
-        <!-- 左下角评分(黄底) -->
+        <!-- 右上角评分 -->
         <TextView
             android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start"
+            android:layout_gravity="top|end"
             android:layout_margin="6dp"
             android:background="@drawable/bg_score"
             android:paddingLeft="8dp"
@@ -58,25 +79,14 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <TextView
-        android:id="@+id/tvName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingLeft="8dp"
-        android:paddingTop="6dp"
-        android:paddingRight="8dp"
-        android:paddingBottom="2dp"
-        android:ellipsize="end"
-        android:singleLine="true"
-        android:textSize="@dimen/sm_text_body"
-        android:textColor="@color/sm_text" />
-
+    <!-- 年份/备注：弱化但保留，压在片名下方一行 -->
     <TextView
         android:id="@+id/tvYear"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp"
+        android:paddingLeft="9dp"
+        android:paddingTop="5dp"
+        android:paddingRight="9dp"
         android:paddingBottom="8dp"
         android:ellipsize="end"
         android:singleLine="true"
