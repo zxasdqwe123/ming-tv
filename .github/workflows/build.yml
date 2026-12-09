@@ -17,10 +17,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # Gradle 依赖与构建缓存：第二次起省掉下载和重复编译
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-read-only: false
 
       - name: Install Android SDK packages
         run: |
@@ -33,17 +30,19 @@ jobs:
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      - name: Build debug APK (arm64 only)
+      - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --build-cache \
-            -Pandroid.injected.build.abi=arm64-v8a
+          ./gradlew :app:assembleDebug --no-daemon --build-cache
+
+      - name: Locate APK
+        run: find app/build/outputs -name '*.apk' -print
 
       - name: Upload APK
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ming-tv-apk
-          path: app/build/outputs/apk/**/*.apk
-          if-no-files-found: warn
+          path: app/build/outputs/**/*.apk
+          if-no-files-found: error
           retention-days: 7
