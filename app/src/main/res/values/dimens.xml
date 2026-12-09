@@ -30,6 +30,6 @@
     <dimen name="sm_poster_span">8dp</dimen>
     <dimen name="sm_focus_scale">1.05</dimen>
     <dimen name="sm_focus_border">2dp</dimen>
-    <dimen name="sm_card_radius">8dp</dimen>
+    <dimen name="sm_card_radius">14dp</dimen>
     <dimen name="sm_safe_edge">16dp</dimen>
 </resources>
